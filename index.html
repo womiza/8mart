@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 Mart Arzu</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4da6,#ff7ac6,#a18cd1,#6dd5fa);
+background-size:400% 400%;
+animation:bg 10s infinite alternate;
+}
+
+@keyframes bg{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+.card{
+
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.15);
+border:1px solid rgba(255,255,255,0.3);
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+border-radius:20px;
+padding:40px;
+width:360px;
+text-align:center;
+color:white;
+
+}
+
+h1{
+margin-bottom:10px;
+font-size:28px;
+}
+
+p{
+margin-bottom:15px;
+opacity:0.9;
+}
+
+textarea{
+
+width:100%;
+height:110px;
+border:none;
+outline:none;
+border-radius:10px;
+padding:12px;
+resize:none;
+background:rgba(255,255,255,0.2);
+color:white;
+font-size:15px;
+
+}
+
+textarea::placeholder{
+color:#eee;
+}
+
+button{
+
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:rgba(255,255,255,0.3);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:white;
+color:#ff2e8b;
+transform:scale(1.05);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🌸 8 Mart 🌸</h1>
+
+<p><b>Saleh sənə nə alsın?</b></p>
+
+<textarea id="wish" placeholder="Arzunu yaz..."></textarea>
+
+<button onclick="send()">Göndər 💌</button>
+
+</div>
+
+<script>
+
+function send(){
+
+let wish=document.getElementById("wish").value
+
+if(wish.trim()==""){
+alert("Arzunu yaz 🙂")
+return
+}
+
+let number="994702210610"
+
+let text="8 Mart arzusu: "+wish
+
+let url="https://wa.me/"+number+"?text="+encodeURIComponent(text)
+
+window.open(url,"_blank")
+
+}
+
+</script>
+
+</body>
+</html>
